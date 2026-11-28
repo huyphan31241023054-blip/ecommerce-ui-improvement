@@ -1,0 +1,9 @@
+@model _31241023054_PhanNhatHuy.Models.Movie
+@{ ViewData["Title"] = "Thêm phim"; }
+<div class="form-panel"><a class="back-link" asp-action="Index">← Danh mục phim</a><h1>Thêm phim</h1>
+<form asp-action="Create" enctype="multipart/form-data" method="post">
+
+<partial name="_MovieForm" model="Model" />
+<button type="submit" class="btn btn-primary">Thêm phim</button><a class="btn btn-link" asp-action="Index">Quay lại</a>
+</form></div>
+@section Scripts { @{await Html.RenderPartialAsync("_ValidationScriptsPartial");} }

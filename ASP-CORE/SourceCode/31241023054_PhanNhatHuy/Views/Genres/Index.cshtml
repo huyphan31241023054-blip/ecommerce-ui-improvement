@@ -1,0 +1,5 @@
+@model IEnumerable<_31241023054_PhanNhatHuy.Models.Genre>
+@{ ViewData["Title"] = "Thể loại"; }
+<div class="section-heading"><div><p class="eyebrow">Huy Film</p><h1>Thể loại phim</h1></div><a class="btn btn-primary" asp-action="Create">Thêm thể loại</a></div>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>ID</th><th>Tên thể loại</th><th>Số phim</th><th>Thao tác</th></tr></thead><tbody>@foreach(var item in Model){<tr><td>@item.ID</td><td>@item.Name</td><td>@item.Movies.Count</td><td class="table-actions"><a asp-action="Details" asp-route-id="@item.ID">Chi tiết</a><a asp-action="Edit" asp-route-id="@item.ID">Sửa</a><a asp-action="Delete" asp-route-id="@item.ID">Xóa</a></td></tr>}</tbody></table></div>
+@if(!Model.Any()){<p>Chưa có thể loại. Tạo thể loại trước khi thêm phim.</p>}

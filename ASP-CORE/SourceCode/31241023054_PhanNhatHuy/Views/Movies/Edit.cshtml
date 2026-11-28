@@ -1,0 +1,9 @@
+@model _31241023054_PhanNhatHuy.Models.Movie
+@{ ViewData["Title"] = "Chỉnh sửa phim"; }
+<div class="form-panel"><a class="back-link" asp-action="Index">← Danh mục phim</a><h1>Chỉnh sửa phim</h1>
+<form asp-action="Edit" enctype="multipart/form-data" method="post">
+<input type="hidden" asp-for="ID" /><input type="hidden" asp-for="PicturePath" /><img class="edit-preview mb-3" src="@(Model.PicturePath ?? "/images/no-image.jpg")" alt="Ảnh hiện tại của @Model.Title" />
+<partial name="_MovieForm" model="Model" />
+<button type="submit" class="btn btn-primary">Lưu thay đổi</button><a class="btn btn-link" asp-action="Index">Quay lại</a>
+</form></div>
+@section Scripts { @{await Html.RenderPartialAsync("_ValidationScriptsPartial");} }

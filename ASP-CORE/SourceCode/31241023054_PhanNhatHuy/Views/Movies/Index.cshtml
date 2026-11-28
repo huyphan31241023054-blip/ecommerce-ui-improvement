@@ -1,0 +1,25 @@
+@model IEnumerable<_31241023054_PhanNhatHuy.Models.Movie>
+@{ ViewData["Title"] = "Cửa hàng phim"; }
+<section class="shop-intro">
+    <div><p class="eyebrow">Huy Film</p><h1>Một bộ phim,<br />một hành trình mới.</h1><p>Khám phá câu chuyện yêu thích và chọn phim cho bộ sưu tập của bạn.</p></div>
+    <div class="intro-note"><span>Phan Nhật Huy</span><strong>31241023054 · EE002</strong><small>Danh mục mẫu tự xây dựng cho bài thực hành ASP.NET Core MVC.</small></div>
+</section>
+<div class="section-heading"><h2>Danh mục phim</h2><a class="btn btn-outline-dark" asp-action="Create">Thêm phim</a></div>
+@if (!Model.Any())
+{
+    <div class="empty-state"><p>Danh mục chưa có phim.</p><a asp-controller="Genres" asp-action="Create">Tạo thể loại</a> rồi thêm phim đầu tiên.</div>
+}
+<div class="row g-4">
+@foreach (var item in Model)
+{
+    <article class="col-sm-6 col-lg-4">
+        <div class="movie-card h-100">
+            <a asp-action="Details" asp-route-id="@item.ID"><img class="movie-cover" src="@(item.PicturePath ?? "/images/no-image.jpg")" alt="Ảnh bìa @item.Title" /></a>
+            <div class="movie-card-body"><p class="genre-label">@(item.GenreObj?.Name ?? "Chưa phân loại")</p><h3><a asp-action="Details" asp-route-id="@item.ID">@item.Title</a></h3><p class="movie-summary">@item.Summary</p><div class="movie-meta"><span>Xếp hạng @item.Rated.ToString("0.0")/5</span><span>@item.ReleaseDate.ToString("dd/MM/yyyy")</span></div>
+                <div class="purchase-row"><strong>@item.Price.ToString("N0") ₫</strong><form asp-action="AddToCart" asp-route-id="@item.ID" method="post"><button class="btn btn-primary" type="submit">Mua phim</button></form></div>
+                <div class="card-admin"><a asp-action="Details" asp-route-id="@item.ID">Chi tiết</a><a asp-action="Edit" asp-route-id="@item.ID">Sửa</a><a asp-action="Delete" asp-route-id="@item.ID">Xóa</a></div>
+            </div>
+        </div>
+    </article>
+}
+</div>

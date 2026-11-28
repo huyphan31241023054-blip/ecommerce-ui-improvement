@@ -1,0 +1,3 @@
+@model _31241023054_PhanNhatHuy.Models.Genre
+@{ ViewData["Title"] = "Xóa thể loại"; }
+<div class="form-panel"><a asp-action="Index">← Danh sách thể loại</a><h1>Xóa thể loại</h1><p>Xác nhận xóa thể loại <strong>@Model.Name</strong>?</p><p>Thể loại này đang có @Model.Movies.Count phim.</p><div asp-validation-summary="All" class="text-danger"></div><form asp-action="Delete" asp-route-id="@Model.ID" method="post"><input type="hidden" asp-for="ID" /><button type="submit" class="btn btn-danger">Xóa thể loại</button><a asp-action="Index" class="btn btn-link">Quay lại</a></form></div>

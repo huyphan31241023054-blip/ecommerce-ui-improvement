@@ -1,0 +1,21 @@
+@model _31241023054_PhanNhatHuy.Models.HoaDon
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+<div class="card p-4 p-md-5">
+    <h1>Thanks! Cảm ơn bạn đã đặt hàng.</h1>
+    <p>Đơn hàng <strong>#@Model.MaHoaDon</strong> đã được lưu.</p>
+    <p>Ngày lập @Model.NgayLap.ToString("dd/MM/yyyy HH:mm")</p>
+    @if (TempData["EmailNotice"] is string notice)
+    {
+        <div class="alert alert-info" role="status">@notice</div>
+    }
+    <ul class="list-unstyled">
+    @foreach (var item in Model.ChiTietHoaDons)
+    {
+        <li class="border-bottom py-2">@item.SoLuong × @item.TenSanPham — @((item.SoLuong * item.DonGia).ToString("N0")) đ</li>
+    }
+    </ul>
+    <p class="fs-5"><strong>Tổng tiền @Model.TongTien.ToString("N0") đ</strong></p>
+    <div><a class="btn btn-primary" asp-action="Index">Tiếp tục chọn phim</a></div>
+</div>
